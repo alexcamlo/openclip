@@ -58,6 +58,7 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
     /// Called once per launch the first time a selection is blocked by pasteboard read denial.
     internal var onPasteboardAccessDenied: (@MainActor () -> Void)?
     private var didReportPasteboardAccessDenied = false
+    private var didReportSlowPasteboard = false
     private var selectionSourceApp: NSRunningApplication?
     private let settingsStore: SettingsStore
 
@@ -129,12 +130,19 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
     }
 
     private var canReadPasteboard: Bool { !pasteboardAccess.deniesReads }
+    private var canSnapshotPasteboard: Bool { PasteboardCopySafety.canSnapshot(fallbackPasteboard) }
 
     private func notePasteboardAccessDenied() {
         guard !didReportPasteboardAccessDenied else { return }
         didReportPasteboardAccessDenied = true
         Log.selection.notice("automatic copy withheld: clipboard reads are denied by the system pasteboard access policy")
         onPasteboardAccessDenied?()
+    }
+
+    private func noteSlowPasteboard() {
+        guard !didReportSlowPasteboard else { return }
+        didReportSlowPasteboard = true
+        Log.selection.notice("automatic copy withheld: clipboard declares a slow or lazy pasteboard type")
     }
 
     /// Policy resolution for the target app; tests fix it to `.default` so real user rules
@@ -434,6 +442,10 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
             notePasteboardAccessDenied()
             return .init(status: .copyBlocked)
         }
+        guard canSnapshotPasteboard else {
+            noteSlowPasteboard()
+            return .init(status: .copyBlocked)
+        }
         return await AutomaticCopyCapture.captureResponse(request: request)
     }
 
@@ -548,6 +560,9 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
                 if !self.canReadPasteboard {
                     self.notePasteboardAccessDenied()
                     Log.selection.debug("monitor: hold clipboard fallback skipped, pasteboard reads are denied")
+                } else if !self.canSnapshotPasteboard {
+                    self.noteSlowPasteboard()
+                    Log.selection.debug("monitor: hold clipboard fallback skipped, clipboard declares a slow or lazy type")
                 } else {
                     let isEditableContext = self.isOverOwnWindow(point)
                         ? false
@@ -783,7 +798,11 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
             if !self.canReadPasteboard {
                 self.notePasteboardAccessDenied()
             }
-            let allowCopyFallback = self.canReadPasteboard && isAutoEnabled && !policy.hotkeyOnly
+            if !self.canSnapshotPasteboard {
+                self.noteSlowPasteboard()
+            }
+            let allowCopyFallback = self.canReadPasteboard && self.canSnapshotPasteboard
+                && isAutoEnabled && !policy.hotkeyOnly
                 && !self.isOverlayPresent(cursor) && (hasTextCue || isCopyOnlyPolicy || isWebPolicy)
             if isAutoEnabled, !policy.hotkeyOnly, !hasTextCue, !isCopyOnlyPolicy, !isWebPolicy {
                 Log.selection.debug("monitor: copy fallback withheld, no text cursor cue bundleID=\(app.bundleIdentifier ?? "unknown", privacy: .public)")
@@ -847,15 +866,18 @@ internal final class MacSelectionMonitor: SelectionMonitoring {
             if !self.canReadPasteboard {
                 self.notePasteboardAccessDenied()
             }
+            if !self.canSnapshotPasteboard {
+                self.noteSlowPasteboard()
+            }
             // Match the mouse-up path: passive caching stays AX-only when automatic appearance
-            // is disabled, this app is hotkey-only, a foreign overlay owns the key window, or the
-            // system denies clipboard reads.
+            // is disabled, this app is hotkey-only, a foreign overlay owns the key window, the
+            // system denies clipboard reads, or the clipboard holds a slow/lazy type.
             let response = await retriever.retrieveResponse(
                 for: appIdentity,
                 policy: policy,
                 cursor: self.currentCursorProvider(),
                 isSelectAll: isSelectAll,
-                allowCopyFallback: self.canReadPasteboard
+                allowCopyFallback: self.canReadPasteboard && self.canSnapshotPasteboard
                     && self.settingsStore.get(.isAppEnabled) && !policy.hotkeyOnly
                     && !self.isOverlayPresent(self.currentMouseLocation()),
                 requireCopyEvidence: false,
