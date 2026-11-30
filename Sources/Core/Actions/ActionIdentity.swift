@@ -41,6 +41,11 @@ public enum ActionIdentity {
         action.chrome.popupBehavior == .provideCompletions
     }
 
+    /// Open Link, whose editor carries the browser Picker settings.
+    public static func isOpenLink(_ action: any Action) -> Bool {
+        action.id == "builtin.openurl"
+    }
+
     /// Ineligible: AI presets/launchers, the completion pseudo-action, and other groups (no nesting).
     public static func isEligibleForGrouping(_ action: any Action) -> Bool {
         !isAIPreset(action) &&

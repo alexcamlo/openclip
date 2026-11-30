@@ -4173,6 +4173,34 @@
         }
       }
     },
+    "Choose a browser each time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次选择浏览器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次選擇瀏覽器"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un navigateur à chaque fois"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎回ブラウザを選ぶ"
+          }
+        }
+      }
+    },
     "Choose a short sound (up to 5 seconds)": {
       "localizations": {
         "zh-Hans": {
@@ -14169,6 +14197,34 @@
         }
       }
     },
+    "Open in %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 中打開"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@で開く"
+          }
+        }
+      }
+    },
     "Open in Dictionary app": {
       "localizations": {
         "zh-Hans": {
@@ -20213,6 +20269,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "テキストを表示"
+          }
+        }
+      }
+    },
+    "Show a list of browsers when you open a link. Nothing changes your default browser.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开链接时显示浏览器列表。不会更改你的默认浏览器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開連結時顯示瀏覽器列表。不會更改你的預設瀏覽器。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche une liste de navigateurs à l’ouverture d’un lien. Votre navigateur par défaut ne change pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リンクを開くときにブラウザの一覧を表示します。デフォルトのブラウザは変更されません。"
           }
         }
       }

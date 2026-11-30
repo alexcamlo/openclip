@@ -160,6 +160,7 @@ Sources/
     │   ├── EditabilityProbe.swift            # Focused-element editability read for sessions with no selected range
     │   ├── HotkeyManager.swift               # Global shortcut manager (⌥⌘C toggles popup actions → search → dismiss when visible)
     │   ├── InstalledAppsScanner.swift        # Running and installed app scanner
+    │   ├── InstalledBrowsers.swift           # Cached https-capable apps for the Open Link Picker
     │   ├── LaunchAtLoginManager.swift        # Login item manager (SMAppService; persisted state via SettingKey.startAtLogin)
     │   ├── MacSelectionMonitor.swift         # Global accessibility selection monitor
     │   ├── OnceResume.swift                  # Exactly-once continuation resume gate (AX read + AppleScript deadline races)
@@ -258,6 +259,7 @@ Sources/
             ├── InstalledExtensionInfo.swift  # Installed packages derived from the action catalog
             ├── NewCustomActionPage.swift     # Page to create a custom action
             ├── NewGroupPage.swift            # Page to create a custom group
+            ├── OpenLinkBrowserSection.swift  # Open Link's browser Picker switch and browser list
             ├── PreferencesToolbar.swift      # AppKit toolbar: back/forward group, title, store filter/search, + button, page switch + … menu
             ├── PreferencesView.swift         # Settings window root: sidebar + SettingsNavigationStack detail
             ├── SettingsNavigationStack.swift # Mounted-levels page host, SettingsEditorPage footer layout, shared rows

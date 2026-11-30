@@ -128,6 +128,7 @@ Opening a group or AI bar row and reaching the palette from the hotkey are the s
 
 - **Entering scoped**: a bar click on a group row (`.openSubActions`) or the AI Tools launcher (`chrome.launchesAI`) calls `PopupWindowController.enterScopedSearch(for:)` (`PopupWindowController.swift:158`). That resolves the parent's children via the Core `SubActionResolver` over `searchCatalog` and calls `enterSearch(with: SearchScope(parent:children:))`. `modeStore.scope` (added Task 5) carries the parent plus pre-resolved children.
 - **Membership is protocol-driven**: `GroupAction` and `AIToolsAction` conform to `SubActionProviding` (Core, `SubAction.swift`). Resolution is id-prefix or `.ai` driven, never `switch action.id`.
+- **Bar-only rows**: an action conforming to `PopupRowProviding` (`PopupView.swift`) can swap in a different row for the bar only. Open Link uses it to show its browser Picker as a `SubActionProviding` row while the registered action stays a plain `.perform` action everywhere else.
 - **Scoped view behavior**: `PopupSearchView` matches and search-catalogs only `scope.children` (`PopupSearchView.swift:49`), swaps the field's leading icon to the parent's, and the placeholder reads "Search within <parent.title>". Esc (`onExitScope`) drops the scope. The leading icon and placeholder come from `actionIcon(parent)` and `parent.displayTitle`.
 
 ### Key mode exceptions

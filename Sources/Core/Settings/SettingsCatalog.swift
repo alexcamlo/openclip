@@ -38,6 +38,8 @@ public enum SettingsCatalog {
             SettingKey.startAtLogin.erased,
             SettingKey.completionCopyToClipboard.erased,
             SettingKey.completionOnlyMisspelled.erased,
+            SettingKey.openLinkChoosesBrowser.erased,
+            SettingKey.openLinkBrowserOverrides.erased,
             SettingKey.completionDisplayMode.erased,
             SettingKey.captureTextAutoCopy.erased,
             SettingKey.playActionSound.erased,
