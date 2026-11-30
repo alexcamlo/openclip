@@ -902,5 +902,8 @@
   "Where the suggestions bar sits relative to the main bar. Auto follows the popup's horizontal alignment.": "建议栏相对于主栏的位置。自动会跟随弹出窗口的水平对齐方式。",
   "Action Suggestions": "操作建议",
   "Suggestion Position": "建议位置",
-  "Show Command Palette": "显示命令面板"
+  "Show Command Palette": "显示命令面板",
+  "Choose a browser each time": "每次选择浏览器",
+  "Show a list of browsers when you open a link. Nothing changes your default browser.": "打开链接时显示浏览器列表。不会更改你的默认浏览器。",
+  "Open in %@": "在 %@ 中打开"
 }

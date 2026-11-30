@@ -282,7 +282,7 @@ public struct PopupView: View {
                 resolver.subActions(of: parent, in: actions).map(\.id)
             }
         )
-        return actions.filter { action in
+        return actions.map { ($0 as? PopupRowProviding)?.popupRow() ?? $0 }.filter { action in
             guard !ActionIdentity.isCompletionPseudoAction(action) else { return false }
             if action.chrome.popupBehavior == .showSubActions || action.chrome.launchesAI {
                 return isStatic || !resolver.subActions(of: action, in: actions).isEmpty
@@ -1224,6 +1224,11 @@ public struct PopupView: View {
     private func iconView(for icon: ActionIcon) -> some View {
         ActionIconView(icon: icon, size: 15.5, scale: scale)
     }
+}
+
+/// A registered action that shows a different row in the popup bar only.
+protocol PopupRowProviding {
+    @MainActor func popupRow() -> any Action
 }
 
 /// Synthetic group row for contextual Word Completion. Its children are the current suggestions,

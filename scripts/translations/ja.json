@@ -902,5 +902,8 @@
   "Where the suggestions bar sits relative to the main bar. Auto follows the popup's horizontal alignment.": "メインバーに対する候補バーの位置。自動はポップアップの水平方向の配置に従います。",
   "Action Suggestions": "アクション候補",
   "Suggestion Position": "候補の位置",
-  "Show Command Palette": "コマンドパレットを表示"
+  "Show Command Palette": "コマンドパレットを表示",
+  "Choose a browser each time": "毎回ブラウザを選ぶ",
+  "Show a list of browsers when you open a link. Nothing changes your default browser.": "リンクを開くときにブラウザの一覧を表示します。デフォルトのブラウザは変更されません。",
+  "Open in %@": "%@で開く"
 }

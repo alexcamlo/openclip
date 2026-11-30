@@ -902,5 +902,8 @@
   "Where the suggestions bar sits relative to the main bar. Auto follows the popup's horizontal alignment.": "Emplacement de la barre de suggestions par rapport à la barre principale. Auto suit l’alignement horizontal du popup.",
   "Action Suggestions": "Suggestions d’actions",
   "Suggestion Position": "Position des suggestions",
-  "Show Command Palette": "Afficher la palette de commandes"
+  "Show Command Palette": "Afficher la palette de commandes",
+  "Choose a browser each time": "Choisir un navigateur à chaque fois",
+  "Show a list of browsers when you open a link. Nothing changes your default browser.": "Affiche une liste de navigateurs à l’ouverture d’un lien. Votre navigateur par défaut ne change pas.",
+  "Open in %@": "Ouvrir dans %@"
 }

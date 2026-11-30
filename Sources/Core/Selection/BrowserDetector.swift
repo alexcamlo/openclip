@@ -58,7 +58,9 @@ public enum BrowserDetector: Sendable {
         "io.gitlab.librewolf-community.librewolf",
         "net.mullvad.mullvadbrowser",
         "one.ablaze.floorp",
-        "com.ghostery.dawn"
+        "com.ghostery.dawn",
+        "net.imput.helium",
+        "com.ardia.browser"
     ]
 
     /// Returns `true` if the bundle identifier corresponds to a known web browser.

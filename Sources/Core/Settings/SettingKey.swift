@@ -96,6 +96,11 @@ public extension SettingKey where Value == [String: Int] {
     static var actionUsageRecency: SettingKey<[String: Int]> { SettingKey<[String: Int]>("actionUsageRecency", defaultValue: [:]) }
 }
 
+public extension SettingKey where Value == [String: Bool] {
+    /// bundleID -> shown in the Open Link Picker; only overrides of the known-browser default are stored.
+    static var openLinkBrowserOverrides: SettingKey<[String: Bool]> { SettingKey<[String: Bool]>("openLinkBrowserOverrides", defaultValue: [:]) }
+}
+
 public extension SettingKey where Value == [String: [String]] {
     static var extensionGroupMemberOrder: SettingKey<[String: [String]]> { SettingKey<[String: [String]]>("extensionGroupMemberOrder", defaultValue: [:]) }
 }
@@ -129,6 +134,8 @@ public extension SettingKey where Value == Bool {
     static var completionCopyToClipboard: SettingKey<Bool> { SettingKey<Bool>("completionCopyToClipboard", defaultValue: false) }
     /// When true, Word Completion appears only if the word is misspelled in every enabled keyboard input language.
     static var completionOnlyMisspelled: SettingKey<Bool> { SettingKey<Bool>("completionOnlyMisspelled", defaultValue: true) }
+    /// Open Link shows a browser Picker instead of opening directly.
+    static var openLinkChoosesBrowser: SettingKey<Bool> { SettingKey<Bool>("openLinkChoosesBrowser", defaultValue: false) }
     /// True once the one-time migration (auto-trust existing installs) has run.
     static var extensionTrustMigrated: SettingKey<Bool> { SettingKey<Bool>("extension.trustMigrated", defaultValue: false) }
     static var automaticallyChecksForUpdates: SettingKey<Bool> { SettingKey<Bool>("automaticallyChecksForUpdates", defaultValue: true) }

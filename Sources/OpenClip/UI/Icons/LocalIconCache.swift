@@ -27,7 +27,11 @@ final class LocalIconCache {
         if let cached = cache.object(forKey: key) {
             return cached.image
         }
-        guard let image = NSImage(contentsOf: url) else {
+        // NSImage(contentsOf:) returns nil for an app bundle.
+        let loaded = url.pathExtension.lowercased() == "app"
+            ? NSWorkspace.shared.icon(forFile: url.path)
+            : NSImage(contentsOf: url)
+        guard let image = loaded else {
             cache.setObject(Entry(nil), forKey: key)
             return nil
         }

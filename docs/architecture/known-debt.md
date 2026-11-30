@@ -1051,6 +1051,18 @@ arguments when it reuses a running app. Firefox forwards the argv to the running
 so the tab lands in the existing private window. A non-default Firefox profile can still miss the
 remote port and start a second instance; OpenClip cannot read `profiles.ini` for the same TCC reason.
 
+With "Choose a browser each time" on (`openLinkChoosesBrowser`, off by default), Open Link offers a
+browser Picker: apps LaunchServices reports for `https`, filtered to `/Applications/` paths and
+de-duplicated by bundle id (`InstalledBrowsers`), known browsers on by default
+(`openLinkBrowserOverrides` stores only explicit changes), ordered by
+`extensionGroupMemberOrder["builtin.openurl"]`. The list is a cached snapshot refreshed in the
+background when older than 60 s, because `subActions(in:)` runs on render paths with no context;
+the first popup after launch can miss it if the launch warm-up has not finished. The Picker row
+exists only in the popup bar (`PopupRowProviding`): the registered action keeps `.perform` chrome so
+hotkeys, the palette and custom groups use plain Open Link, which opens directly in the only browser
+when exactly one is on. A choice reuses `.openURLInApp`, including its AppleScript Automation prompt
+on first use per browser.
+
 ## Default app blocks
 
 `DefaultAppRules.disabledApps` ships a `disabled: true` catalog rule for VMs, remote desktops,

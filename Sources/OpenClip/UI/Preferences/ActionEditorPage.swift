@@ -851,6 +851,10 @@ public struct ActionEditorPage: View {
                     }
                 }
 
+                if ActionIdentity.isOpenLink(action) {
+                    OpenLinkBrowserSection()
+                }
+
                 if !action.actionOptions.isEmpty {
                     SettingsCard("Options") {
                         VStack(spacing: 0) {

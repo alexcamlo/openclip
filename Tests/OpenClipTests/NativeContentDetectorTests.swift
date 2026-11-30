@@ -13,6 +13,17 @@ final class NativeContentDetectorTests: XCTestCase {
         XCTAssertEqual(NativeContentDetector.urls(in: text).map(\.absoluteString), ["https://example.com/end"])
     }
 
+    func testGluedLinksSplitButEmbeddedURLsStayWhole() {
+        let glued = "\u{FFFC}https://jira.example.eu/browse/DEV-5003https://jira.example.eu/browse/DEV-5007HTTPS://a.com/x"
+        XCTAssertEqual(NativeContentDetector.detect(glued, type: .url).urls,
+                       ["https://jira.example.eu/browse/DEV-5003", "https://jira.example.eu/browse/DEV-5007", "HTTPS://a.com/x"])
+        for whole in ["https://a.com/login?next=https://b.com/x",
+                      "https://web.archive.org/web/2020/https://example.com/",
+                      "https://a.com/r?u=https%3A%2F%2Fb.com"] {
+            XCTAssertEqual(NativeContentDetector.urls(in: whole).map(\.absoluteString), [whole])
+        }
+    }
+
     func testLocalEndpointsAndOverlappingDetectors() {
         let text = "Visit localhost:3000/api and 192.168.1.1:8080/docs then https://example.com."
         XCTAssertEqual(NativeContentDetector.urls(in: text).map(\.absoluteString),

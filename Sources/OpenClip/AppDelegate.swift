@@ -152,6 +152,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                 dictionaryLookup: DictionaryLookupFactory.systemLookup
             )
             ActionCoordinator.shared.register(action: OpenURLAction())
+            _ = InstalledBrowsers.shared.current()
             ActionCoordinator.shared.register(action: RevealInFinderAction())
             ActionCoordinator.shared.register(action: CompletionAction())
             ActionCoordinator.shared.register(action: AIToolsAction())
