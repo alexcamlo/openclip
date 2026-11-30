@@ -10,6 +10,7 @@ public enum NativeContentDetector {
         var result = DetectedContent()
         switch type {
         case .url, .email:
+            let text = separatingGluedLinks(text)
             let matches = linkMatches(in: text)
             result.urls = webURLs(in: text, matches: matches).map(\.absoluteString)
             result.emails = matches.compactMap { match in
@@ -68,7 +69,17 @@ public enum NativeContentDetector {
     }()
     
     public static func urls(in text: String) -> [URL] {
-        webURLs(in: text, matches: linkMatches(in: text))
+        let text = separatingGluedLinks(text)
+        return webURLs(in: text, matches: linkMatches(in: text))
+    }
+
+    /// Some apps (e.g. Teams' web view) hand over adjacent links with no separator ("…5003https://…").
+    /// A scheme right after a letter or digit starts a new link; after `=`, `/` or `%` it stays inside the URL.
+    private static let gluedSchemeRegex = try? NSRegularExpression(pattern: "(?<=[\\p{L}\\p{N}])(?=https?://)", options: [.caseInsensitive])
+
+    static func separatingGluedLinks(_ text: String) -> String {
+        guard let regex = gluedSchemeRegex else { return text }
+        return regex.stringByReplacingMatches(in: text, range: NSRange(text.startIndex..., in: text), withTemplate: " ")
     }
 
     private static func webURLs(in text: String, matches: [NSTextCheckingResult]) -> [URL] {
